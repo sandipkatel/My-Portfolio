@@ -13,7 +13,9 @@
   // New random order on every visit, each clip once per cycle
   const order = CLIPS.map((f) => [Math.random(), f]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
-  if (vidA && vidB) initVideo();
+  const isPhone = matchMedia("(max-width: 800px)").matches;
+  if (isPhone) { if (vidA) vidA.remove(); if (vidB) vidB.remove(); }   // never download the clips on phones
+  else if (vidA && vidB) initVideo();
 
   function initVideo() {
     let front = vidA, back = vidB, idx = 0, swapping = false;
